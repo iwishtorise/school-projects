@@ -1,0 +1,19 @@
+# Build artifacts (Visual Studio)
+x64/
+.vs/
+*.obj
+*.pdb
+*.iobj
+*.ipdb
+*.ilk
+*.idb
+*.tlog
+*.log
+*.user
+
+# Contas locais do SCMais
+registro.txt
+
+# Sistema
+Thumbs.db
+Desktop.ini

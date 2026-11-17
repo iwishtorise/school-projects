@@ -1,0 +1,683 @@
+/* ===========================
+   MUNDO FILMES — DARK CINEMA
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg:       #0a0a0f;
+    --surface:  #13131a;
+    --border:   rgba(255,255,255,0.08);
+    --accent:   #e8b932;
+    --text:     #f0f0f0;
+    --muted:    #888;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body:    'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.navegar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 100%);
+    transition: background 0.3s;
+}
+.navegar.scrolled {
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.navP {
+    display: flex;
+    gap: 32px;
+}
+.navP a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+.navP a:hover { color: #fff; }
+
+.nav-direita {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-login {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 16px;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.btn-login:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+}
+
+.avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    object-fit: cover;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.search-form input {
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    width: 160px;
+    outline: none;
+    font-family: var(--font-body);
+}
+.search-form input::placeholder { color: var(--muted); }
+.search-form button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+.search-form button:hover { color: #fff; }
+
+/* ── HERO HOME ── */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 80px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.85) 0%,
+        rgba(0,0,0,0.4) 50%,
+        rgba(0,0,0,0.1) 100%
+    ),
+    linear-gradient(
+        to top,
+        rgba(10,10,15,1) 0%,
+        rgba(10,10,15,0.3) 30%,
+        transparent 60%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    animation: fadeUp 0.9s ease both;
+}
+
+.hero-badge {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.hero-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 400px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-play {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.btn-play:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-info {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;
+}
+.btn-info:hover { background: rgba(255,255,255,0.2); }
+
+/* Video flutuante */
+.hero-video-wrapper {
+    position: absolute;
+    right: 80px;
+    bottom: 80px;
+    z-index: 3;
+    width: 340px;
+    animation: fadeUp 1s 0.3s ease both;
+}
+
+.video-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transition: border-color 0.3s, transform 0.3s;
+}
+.video-thumb:hover { border-color: var(--accent); transform: scale(1.02); }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+    transition: background 0.2s;
+}
+.video-thumb:hover .play-btn { background: rgba(0,0,0,0.5); }
+
+.video-label {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    background: rgba(0,0,0,0.5);
+    padding: 3px 8px;
+    border-radius: 2px;
+}
+
+/* ── CATÁLOGO ── */
+.filmes-section {
+    padding: 70px 60px 80px;
+    background: var(--bg);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 36px;
+    border-left: 4px solid var(--accent);
+    padding-left: 16px;
+}
+
+.filmes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.filme-card {
+    background: var(--surface);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.filme-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(232,185,50,0.4);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.filme-poster {
+    position: relative;
+    overflow: hidden;
+    background: #0d0d14;
+}
+.filme-poster img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.4s;
+}
+.filme-card:hover .filme-poster img { transform: scale(1.06); }
+
+.filme-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 2;
+}
+.filme-card:hover .filme-hover { opacity: 1; }
+
+.btn-play-sm {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 2px;
+    position: relative;
+    z-index: 3;
+}
+
+.filme-info {
+    padding: 14px 16px 16px;
+}
+.filme-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.filme-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.classificacao {
+    background: rgba(232,185,50,0.15);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid rgba(232,185,50,0.3);
+}
+.filme-info p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sem-filmes {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* ── FOOTER ── */
+.footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+/* ── FORMULÁRIOS ── */
+.TelaRegistro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: var(--bg);
+}
+.TelaRegistro form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+}
+.TelaRegistro h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    text-align: center;
+    color: var(--accent);
+}
+.TelaRegistro input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.TelaRegistro input:focus { border-color: var(--accent); }
+.TelaRegistro input::placeholder { color: var(--muted); }
+
+.confirmarRegistro {
+    width: 100%;
+    padding: 12px;
+    margin-top: 16px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: opacity 0.2s;
+}
+.confirmarRegistro:hover { opacity: 0.85; }
+
+.TelaRegistro a {
+    color: var(--accent);
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+.TelaRegistro p { text-align: center; margin-top: 10px; }
+
+/* ── ANIMAÇÕES ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVO HOME ── */
+@media (max-width: 768px) {
+    .navegar { padding: 14px 20px; }
+    .navP { display: none; }
+    .hero { padding: 0 24px 60px; min-height: 90vh; }
+    .hero-video-wrapper { display: none; }
+    .filmes-section { padding: 50px 20px 60px; }
+    .filmes-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+}
+
+/* ── LOGIN ── */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0f;
+}
+.login-box {
+    background: #13131a;
+    padding: 40px;
+    border-radius: 10px;
+    width: 360px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.login-box h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #e8b932;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+.login-error {
+    color: #ff4d4d;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+.login-box input {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+.login-box input:focus {
+    border-color: #e8b932;
+    box-shadow: 0 0 0 3px rgba(232,185,50,0.15);
+}
+.login-box input::placeholder {
+    color: rgba(255,255,255,0.35);
+}
+.login-box a { color: #e8b932; text-decoration: none; }
+.login-box a:hover { text-decoration: underline; }
+
+/* ══════════════════════════════
+   PÁGINA DE DETALHE DO FILME
+   ══════════════════════════════ */
+
+/* Hero com imagem de fundo desfocada */
+.filme-hero {
+    position: relative;
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: none;
+    overflow: hidden;
+}
+.filme-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) brightness(0.35);
+    transform: scale(1.05);
+}
+.filme-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg) 0%, rgba(10,10,15,0.5) 60%, transparent 100%);
+    z-index: 1;
+}
+
+/* Wrap poster + info sobreposto ao hero */
+.filme-detalhe-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 60px 80px;
+}
+
+.filme-detalhe-poster {
+    flex-shrink: 0;
+    width: 240px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.12);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    margin-top: 20px;
+}
+.filme-detalhe-poster img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.filme-detalhe-info {
+    padding-bottom: 20px;
+    flex: 1;
+}
+.filme-detalhe-info .hero-badge {
+    margin-bottom: 10px;
+}
+
+.detalhe-titulo {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin: 8px 0 16px;
+}
+
+.detalhe-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.detalhe-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 20px;
+}
+
+/* Player de vídeo */
+.filme-player-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px 60px;
+}
+
+.filme-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.filme-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .filme-hero { height: 300px; }
+    .filme-detalhe-wrap {
+        flex-direction: column;
+        align-items: center;
+        margin-top: -120px;
+        padding: 40 60px 160px;
+        gap: 24px;
+        text-align: center;
+    }
+    .filme-detalhe-poster { width: 180px; }
+    .detalhe-meta { justify-content: center; }
+    .detalhe-desc {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.65);
+        line-height: 1.8;
+        max-width: 560px;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .filme-player-section { padding: 0 20px 40px; }
+}

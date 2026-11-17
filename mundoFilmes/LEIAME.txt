@@ -1,0 +1,74 @@
+══════════════════════════════════════════════════════════════════════════════
+                     MUNDO FILMES - INSTRUÇÕES DE INSTALAÇÃO
+══════════════════════════════════════════════════════════════════════════════
+
+Aluno: Fábio Fragoso
+Professor: (removido)
+Disciplina: Redes de Comunicação (Módulo 7A)
+
+══════════════════════════════════════════════════════════════════════════════
+                              CONFIGURAÇÃO
+══════════════════════════════════════════════════════════════════════════════
+
+1. AMBIENTE NECESSÁRIO
+   - Servidor web: Apache
+   - Linguagem: PHP 7.3 ou superior
+   - Base de dados: MySQL / MariaDB
+   - Recomendado: XAMPP (contém todos os componentes acima)
+
+2. INSTALAÇÃO DA BASE DE DADOS
+   - Abra o phpMyAdmin: http://localhost/phpmyadmin/
+   - Crie uma nova base de dados com o nome: mundofilmes
+   - Importe o ficheiro: mundofilmes.sql
+   - Certifique-se de que as tabelas foram criadas com sucesso
+
+3. COLOCAÇÃO DOS FICHEIROS
+   - Copie a pasta do projeto para: C:\xampp\htdocs\fabioznn\mundoFilmes\
+   - Garanta que a estrutura de pastas está intacta (admin, assets, api, includes, Imagens)
+
+4. ACESSO AO SITE
+   - Abra o navegador e digite:
+     http://localhost/fabioznn/mundoFilmes/Home.php
+
+══════════════════════════════════════════════════════════════════════════════
+                        CONFIGURAÇÃO DE ADMINISTRADOR
+══════════════════════════════════════════════════════════════════════════════
+
+Para criar ou promover uma conta de administrador em ambiente local:
+
+1. Aceda ao utilitário de configuração:
+   http://localhost/fabioznn/mundoFilmes/admin/config_admin.php
+
+2. O sistema irá:
+   - Verificar se o email já existe na base de dados
+   - Se existir: Promover a conta a administrador
+   - Se não existir: Criar nova conta com privilégios de administrador
+
+3. Dados de teste (pode usar os preenchidos ou os seus):
+   Email: admin@admin.com
+   Password: admin123
+
+4. Após a configuração:
+   - Faça login em: http://localhost/fabioznn/mundoFilmes/login.html
+   - O menu de administração aparecerá automaticamente na barra de navegação
+
+══════════════════════════════════════════════════════════════════════════════
+                            UTILIZADORES DE TESTE
+══════════════════════════════════════════════════════════════════════════════
+
+Utilizador Comum:
+Email: email@exemplo.com
+Password: 123
+
+Administrador:
+Email: admin@admin.com
+Password: admin123
+
+══════════════════════════════════════════════════════════════════════════════
+                              NOTAS TÉCNICAS
+══════════════════════════════════════════════════════════════════════════════
+
+- O sistema utiliza PHP Sessions para controlo de acesso
+- A integração com a API TMDB requer conexão à internet
+- As imagens dos filmes são guardadas na pasta: Imagens/
+- O ficheiro de ligação à BD está em: includes/LigaBD.php

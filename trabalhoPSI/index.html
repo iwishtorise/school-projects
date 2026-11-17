@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fábio - Portfólio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navegar">
+        <a href="index.html">Inicial</a>
+        <a href="projects.html">Projetos</a>
+        <a href="education.html">Educação</a>
+    </nav>
+
+    <main>
+        <section class="info">
+            <div class="perfil-container">
+                <div class="texto-apresentacao">
+                    <h1>Olá, eu sou o <span>Fábio!</span></h1>
+                    <h2>Aspirante a <span>Programador Fullstack</span></h2>
+                    <p class="descricao">
+                        Desenvolvedor apaixonado por criar websites, jogos e soluções funcionais. 
+                        Com formação em desenvolvimento de software e experiência prática em projetos 
+                        diversos, estou sempre em busca de novos desafios para expandir minhas habilidades.
+                    </p>
+                    
+                    <div class="botoes-acao">
+                        <button onclick="pedirNome()">
+                            <i class="fas fa-user"></i> Digite o teu nome
+                        </button>
+                        <button onclick="mostrarAlerta()">
+                            <i class="fas fa-info-circle"></i> Sobre mim
+                        </button>
+                    </div>
+                    
+                    <div class="redes_sociais">
+                        <a href="https://www.instagram.com/fabioznn/" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="" title="GitHub" onclick="alert('Ainda não tenho um GitHub!')"><i class="fab fa-github"></i></a>
+                    </div>
+                    
+                    <p id="boasVindas" style="display: none;">
+                        <i class="fas fa-hand-wave"></i> Bem-vindo, <span id="nomeVisitante"></span>!
+                    </p>
+					
+					<p id="hora"></p>
+
+                </div>
+                
+                <div class="foto-perfil">
+                    <img 
+                        id="fotoPerfil"
+                        src="assets/foto-inicial.png"
+                        width="360px"
+                        height="280px"
+                        alt="Foto de Fábio - Programador"
+                        class="foto-animada">
+                </div>
+            </div>
+			
+            <div class="projetos-destaque">
+                <div class="ver-mais">
+                    <a href="projects.html" class="btn-ver-mais">
+                        Ver Todos os Projetos
+                    </a>
+                </div>
+            </div>
+            
+            <div id="contacto" class="contacto-container">
+                <div class="cabecalho-pagina">
+                    <h2>Entre em <span>Contacto</span></h2>
+                    <p class="subtitulo">Tem um projeto em mente? Vamos conversar! <br>(simulação apenas lol!)</p>
+                </div>
+                
+                <form id="formContacto">
+                    <div class="form-row">
+                        <input type="nome" placeholder="Seu nome" required>
+                        <input type="email" placeholder="Seu email" required>
+                    </div>
+                    <textarea rows="2" placeholder="Sua mensagem" required></textarea>
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
+                
+				<br>
+				
+                <div class="info-contacto">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>email@exemplo.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+351 913 *** ***</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Portugal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div class="songbtn">
+        <button onclick="playPause()">
+            <i class="fas fa-music"></i> <span id="textoMusica">Play Música</span>
+        </button>
+    </div>
+    
+    <footer class="base">
+        <div class="footer-content">
+            <p>&copy; Fábio 2025 - Todos os direitos reservados</p>
+            <p class="footer-coded">
+                <i class="fas fa-code"></i> Desenvolvido com HTML, CSS & JavaScript
+				<p><a href="mailto:email@exemplo.com" style = "text-decoration: underline;">email</a></p>
+            </p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+	
+</body>
+</html>

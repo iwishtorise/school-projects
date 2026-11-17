@@ -1,0 +1,187 @@
+<html lang = "pt-pt">
+	<head>
+		<title>Comandos Do Drone Robomaster Tello TT</title>
+		<style>
+			.principal{
+			margin: 0;
+			background: linear-gradient(to right, #ff6e7f, #bfe9ff);
+			color: white;
+		}
+		.titulo{
+			text-align:center;
+			color: black;
+			padding :10px;
+		}
+		.container{
+			justify-content: center;
+			display: flex;
+			align-items: center;
+			gap: 25px;
+			padding: 20px;
+		}
+		.controloDireto{
+			background-color: white;
+			border-radius: 25px;
+			color: black;
+			padding: 12px;
+		}
+		.planoDeVoo{
+			background-color: white;
+			border-radius: 25px;
+			color: black;
+			padding: 12px;
+		}
+		h2{
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+		}
+		body{
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+		}
+		button{
+			align-items: center;
+			justify-content: space-around;
+			padding: 12px 24px;
+			border: 0;
+			border-radius: 8px;
+			background: linear-gradient(to right, #ff6e7f, #ff6e7f);
+			color: black;
+			font-size: 16px;
+			font-weight: 600;
+			font-family: sans-serif;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+		button:hover {
+			background: linear-gradient(to right, #ff8694, #ff8694);
+			transform: scale(1.05);
+		}
+		button p{
+			margin: 0;
+			display: inline-block;
+			transition: transform 0.3s ease;
+		}
+		
+		/* o hover para texto
+			button:hover p{
+			transform: translateX(-6px);
+		} 
+		*/
+		
+		button:active {
+			background-color: #3e8e41;
+			box-shadow: 0 5px #667;
+			transform: translateY(4px);
+		}
+		</style>
+	</head>
+	<body class = "principal">
+		<header class = "titulo">
+			<h1>CTE | Controlo de Drone Robomaster Tello TT</h1>
+		</header>
+		<div class = "container">
+		<section class = "controloDireto">
+			<h2 style = "text-align: center;">&#x1F3AE; Controlo Direto</h2>
+			
+			<div>
+				<button class = "btn-vermelho" onclick= "enviar('command')"><p>Ativar SDK</p></button>
+				<button class = "btn-vermelho"onclick= "enviar('takeoff')"><p>Descolar</p></button>
+				<button class = "btn-vermelho"onclick= "enviar('land')"><p>Aterrar</p></button>
+				<button onclick= "movimentoDireto('rc 0 50 0 0')"><p>Frente</p></button>
+				<button onclick= "movimentoDireto('rc 0 -50 0 0')"><p>Trás</p></button>
+				<button onclick= "movimentoDireto('rc -50 0 0 0')"><p>Esquerda</p></button>
+				<button onclick= "movimentoDireto('rc 50 0 0 0')"><p>Direita</p></button>
+				<button onclick= "movimentoDireto('rc 0 0 50 0')"><p>Subir</p></button>
+				<button onclick= "movimentoDireto('rc 0 0 -50 0')"><p>Descer</p></button>
+				<button onclick= "movimentoDireto('rc 0 0 0 50')"><p>Rodar Direita</p></button>
+				<button onclick="movimentoDireto('rc 0 0 0 -50')"><p>Rodar Esquerda</p></button>
+			</div>
+			<div>
+				<button onclick= "enviar('flip r')"><p>Pirueta Direita</p></button>
+				<button onclick= "enviar('flip l')"><p>Pirueta Esquerda</p></button>
+				<button onclick= "enviar('flip f')"><p>Pirueta Frente</p></button>
+				<button onclick= "enviar('flip b')"><p>Pirueta Trás</p></button>
+			</div>
+		</section>
+		
+		<section class = "planoDeVoo">
+			<h2 style = "text-align: center;">&#x1F4C5;&#x1F3AE; Plano de Voo</h2>
+			<div>
+				<button class = "btn-vermelho" onclick= "enviar('command')">Ativar SDK</button>
+				<button class = "btn-vermelho"onclick= "enviar('takeoff')">Descolar</button>
+				<button class = "btn-vermelho"onclick= "enviar('land')">Aterrar</button>
+				<button onclick= "movimentoDireto('rc 0 50 0 0')">Frente</button>
+				<button onclick= "movimentoDireto('rc 0 -50 0 0')">Trás</button>
+				<button onclick= "movimentoDireto('rc -50 0 0 0')">Esquerda</button>
+				<button onclick= "movimentoDireto('rc 50 0 0 0')">Direita</button>
+				<button onclick= "movimentoDireto('rc 0 0 50 0')">Subir</button>
+				<button onclick= "movimentoDireto('rc 0 0 -50 0')">Descer</button>
+				<button onclick= "movimentoDireto('rc 0 0 0 50')">Rodar Direita</button>
+				<button onclick= "movimentoDireto('rc 0 50 0 -50')">Rodar Esquerda</button>
+			</div>
+			<div>
+				<button onclick= "enviar('flip r')">Pirueta Direita</button>
+				<button onclick= "enviar('flip l')">Pirueta Esquerda</button>
+				<button onclick= "enviar('flip f')">Pirueta Frente</button>
+				<button onclick= "enviar('flip b')">Pirueta Trás</button>
+			</div>
+			<div class = "plano">
+				<ol></ol>
+			</div>
+		</section>
+		
+		</div>
+		<p id = "status" style = "text-align: center;color: black; font-size: 17px;"><b>Estado: pronto!</b></p>
+		<footer>
+		
+		</footer>
+		<script>
+			const nomes = {
+				"command": "Ativar SDK",
+				"takeoff": "Descolar",
+				"land": "Aterrar",
+				"rc 0 50 0 0": "Frente",
+				"rc 0 -50 0 0": "Trás",
+				"rc -50 0 0 0": "Esquerda",
+				"rc 50 0 0 0": "Direita",
+				"rc 0 0 50 0": "Subir",
+				"rc 0 0 -50 0": "Descer",
+				"rc 0 0 0 50": "Rodar à Direita",
+				"rc 0 50 0 -50": "Rodar à Esquerda",
+				"flip r": "Pirueta Direita",
+				"flip l": "Pirueta Esquerda",
+				"flip f": "Pirueta Frente",
+				"flip b": "Pirueta Trás"
+			};
+			
+			// ------------- Controlo Direto -----------------
+			
+			//função principal para ativar os comandos ao drone     cmd é a string com o comando (ex: "takeoff", "land", "rc 0 50 0 0")
+			function enviar(cmd){
+			document.getElementById('status').innerText =
+				"A enviar: " + (nomes[cmd] || cmd);
+
+			fetch('drone.php', {
+				method: 'POST',
+				headers: {'Content-Type':'application/json'},
+				body: JSON.stringify({command: cmd})
+			})
+			.then(res => res.json())
+			.then(data => {
+
+				if(data.status === "ok"){
+					document.getElementById('status').innerText =
+						"Comando: " + (nomes[cmd] || cmd) + " -> " + data.response;
+				} else {
+					document.getElementById('status').innerText =
+						"Erro: " + data.response;
+				}
+
+			})
+			.catch(() => {
+				document.getElementById('status').innerText =
+					"Erro de comunicação com o servidor";
+			});
+		}
+		</script>
+	</body>
+</html>

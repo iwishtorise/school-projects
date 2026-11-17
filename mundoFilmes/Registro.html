@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+	<head>
+		<title>Form - Registro</title>
+		<link rel="stylesheet" href="assets/style.css">
+	</head>
+	<body>
+		<nav class = "navegar">
+
+			<p><a href= "#Home.php" class="nav-logo">mundoFilmes</a></p>
+
+			<div class = "navP">
+				<a href= "Home.php">Casa</a>
+				<a href= "genero.php">Género</a>
+				<a href= "filmes.php">Filmes</a>
+			</div>
+			
+			<div class = "nav-direita">	
+				<a href= "login.html" class="btn-login">Login</a>
+			</div>
+		</nav>
+		
+		<div class = "TelaRegistro">
+			<form method = "post" action = "Inserir_Gravar.php">
+				<h1>Registro</h1>
+				<br>
+				 <input type="text" name="nickname" placeholder="Insira o seu Nickname">
+				<br>
+				<input type="text" name="nome" placeholder="Insira o seu Nome">
+				<br>
+				<input type = "email" name = "email" placeholder = "Insira o seu email">
+				<br>
+				<input type = "password" name = "password" placeholder = "Insira aqui a sua password">
+				<br>
+				<button type = "submit" class = "confirmarRegistro">Criar Conta</button>
+				
+				<br>
+				<p><a href="Home.php">Voltar para Casa</a></p>
+				<p><a href="login.html">Voltar ao login</a></p>
+			</form>
+		</div>
+	</body>
+</html>

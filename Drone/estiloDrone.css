@@ -1,0 +1,97 @@
+.principal{
+	margin: 0;
+	background: linear-gradient(to right, #ff6e7f, #bfe9ff);
+	color: white;
+}
+.titulo{
+	text-align:center;
+	color: black;
+	padding :10px;
+}
+.container{
+	justify-content: center;
+	display: flex;
+	align-items: center;
+	gap: 25px;
+	padding: 20px;
+}
+.controloDireto{
+	background-color: white;
+	border-radius: 25px;
+	color: black;
+	padding: 12px;
+}
+.planoDeVoo{
+	background-color: white;.principal{
+    margin: 0;
+    background: linear-gradient(to right, #ff6e7f, #bfe9ff);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.titulo{
+    text-align:center;
+    color: black;
+    padding: 15px;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.controloDireto{
+    background-color: white;
+    border-radius: 25px;
+    color: black;
+    padding: 25px;
+    text-align: center;
+}
+
+button{
+    margin: 5px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+}
+
+#status{
+    text-align:center;
+    color:black;
+    font-size: 18px;
+    margin-top: 20px;
+}
+	border-radius: 25px;
+	color: black;
+	padding: 12px;
+}
+h2{
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+button{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 24px;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	background-color: #007BFF;
+	color: white;
+	font-size: 16px;
+	font-weight: 600;
+	font-family: sans-serif;
+}
