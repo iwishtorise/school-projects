@@ -17,3 +17,15 @@ registro.txt
 # Sistema
 Thumbs.db
 Desktop.ini
+
+# Ferramentas de IA e artefactos temporários (limpeza 2026-12-12)
+.env*
+!.env.example
+!.env.*.example
+.claude/
+.codex/
+.workbuddy-ai/
+.build/
+node_modules/
+*.tmp
+__pycache__/

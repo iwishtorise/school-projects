@@ -1,5 +1,8 @@
 # School Projects
 
+
+> Estado: público, coleção escolar/ilustrativa. Sem chaves reais no código — ver secção «API keys».
+
 Coleção de projetos escolares — C++, PHP e HTML/CSS/JavaScript.
 
 | Projeto | Descrição | Tecnologias |
@@ -29,6 +32,7 @@ Abrir o `index.html` diretamente no navegador (ou servir via XAMPP/Live Server).
 
 ## API keys
 
-Por segurança, as chaves de API foram removidas deste repositório. Para usar:
-- **weather app**: colocar a tua chave OpenWeather em `index.html` (`const apiKey = "..."`).
-- **mundoFilmes**: colocar a tua chave TMDB em `api/buscar_filme_api.php` e `admin/gravar_filme_api.php`.
+Por segurança, as chaves de API foram removidas deste repositório e **nunca devem ficar no lado do cliente** (no browser ficam visíveis para qualquer pessoa).
+
+- **weather app**: não coloques a chave OpenWeather no `index.html`. Para uso público, faz pedidos através de um servidor/proxy próprio que guarda a chave em variável de ambiente. O `index.html` mantém apenas um placeholder (`COLOCA_A_TUA_API_KEY_DO_OPENWEATHER`).
+- **mundoFilmes**: a chave TMDB deve vir de variável de ambiente do servidor PHP: `TMDB_API_KEY`. Nunca commites a chave nem um ficheiro `.env` real (ver `.gitignore`).

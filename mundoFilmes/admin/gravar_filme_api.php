@@ -2,7 +2,7 @@
 include("../includes/verificar_admin.php");
 include("../includes/LigaBD.php");
 
-$TMDB_API_KEY = "COLOCA_A_TUA_API_KEY_DO_TMDB";
+$TMDB_API_KEY = getenv('TMDB_API_KEY') ?: ''; // definir no servidor, nunca commitar a chave
 
 echo "<!DOCTYPE html>
 <html lang='pt-PT'>

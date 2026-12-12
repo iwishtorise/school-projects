@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json');
 
-$TMDB_API_KEY = "COLOCA_A_TUA_API_KEY_DO_TMDB";
+$TMDB_API_KEY = getenv('TMDB_API_KEY') ?: ''; // definir no servidor, nunca commitar a chave
 
 if (!isset($_GET['q']) || empty($_GET['q'])) {
     echo json_encode(['error' => 'Termo de busca não fornecido']);
